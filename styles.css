@@ -1,0 +1,364 @@
+/* ========================================
+   RESET BÁSICO Y CONFIGURACIÓN GENERAL
+======================================== */
+
+/* Eliminar márgenes y padding por defecto */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Estilos del body */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f4f8;
+    color: #333;
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ========================================
+   ENCABEZADO
+======================================== */
+
+header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    text-align: center;
+    padding: 2rem 1rem;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+header h1 {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+header p {
+    font-size: 1rem;
+    opacity: 0.9;
+}
+
+/* ========================================
+   CONTENEDOR PRINCIPAL
+======================================== */
+
+.container {
+    max-width: 1200px;
+    width: 90%;
+    margin: 2rem auto;
+    flex: 1;
+}
+
+/* ========================================
+   SECCIÓN DE BÚSQUEDA
+======================================== */
+
+.search-section {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    margin-bottom: 2rem;
+}
+
+#searchForm {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+#searchInput {
+    flex: 1;
+    min-width: 200px;
+    padding: 12px 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border-color 0.3s;
+}
+
+#searchInput:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+button {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+#searchButton {
+    background-color: #667eea;
+    color: white;
+}
+
+#searchButton:hover {
+    background-color: #5568d3;
+}
+
+#resetButton {
+    background-color: #48bb78;
+    color: white;
+}
+
+#resetButton:hover {
+    background-color: #38a169;
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+/* ========================================
+   MENSAJES DE ESTADO
+======================================== */
+
+/* Mensaje de carga */
+.loading-message {
+    text-align: center;
+    padding: 3rem;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Animación del loader */
+.loader {
+    width: 50px;
+    height: 50px;
+    border: 5px solid #f3f3f3;
+    border-top: 5px solid #667eea;
+    border-radius: 50%;
+    margin: 0 auto 1rem;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.loading-message p {
+    color: #666;
+    font-size: 1.1rem;
+}
+
+/* Mensaje de error */
+.error-message {
+    text-align: center;
+    padding: 2rem;
+    background: #fee;
+    border: 2px solid #fcc;
+    border-radius: 10px;
+    color: #c33;
+}
+
+.error-message p {
+    font-size: 1.2rem;
+    margin: 0.5rem 0;
+}
+
+.error-detail {
+    font-size: 1rem !important;
+    color: #666 !important;
+}
+
+/* ========================================
+   GRID DE PERSONAJES
+======================================== */
+
+.characters-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+/* ========================================
+   TARJETA DE PERSONAJE
+======================================== */
+
+.character-card {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.character-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Imagen del personaje */
+.character-image {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    display: block;
+}
+
+/* Contenido de la tarjeta */
+.character-info {
+    padding: 1rem;
+}
+
+.character-name {
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 0.5rem;
+}
+
+/* Información detallada */
+.character-detail {
+    margin: 0.5rem 0;
+    font-size: 0.95rem;
+    color: #666;
+}
+
+.detail-label {
+    font-weight: bold;
+    color: #444;
+}
+
+/* Badge de estado */
+.status-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    margin-top: 0.5rem;
+}
+
+.status-alive {
+    background-color: #c6f6d5;
+    color: #22543d;
+}
+
+.status-dead {
+    background-color: #fed7d7;
+    color: #742a2a;
+}
+
+.status-unknown {
+    background-color: #e2e8f0;
+    color: #4a5568;
+}
+
+/* ========================================
+   PAGINACIÓN
+======================================== */
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    padding: 2rem 0;
+}
+
+.page-button {
+    background-color: #667eea;
+    color: white;
+    padding: 10px 20px;
+}
+
+.page-button:hover:not(:disabled) {
+    background-color: #5568d3;
+}
+
+.page-button:disabled {
+    background-color: #cbd5e0;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.page-info {
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #667eea;
+    min-width: 100px;
+    text-align: center;
+}
+
+/* ========================================
+   PIE DE PÁGINA
+======================================== */
+
+footer {
+    background-color: #2d3748;
+    color: white;
+    text-align: center;
+    padding: 1.5rem;
+    margin-top: 2rem;
+}
+
+footer p {
+    margin: 0.3rem 0;
+    font-size: 0.9rem;
+}
+
+footer a {
+    color: #90cdf4;
+    text-decoration: none;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
+
+/* Tablets */
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 1.5rem;
+    }
+
+    .characters-grid {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 1rem;
+    }
+
+    #searchForm {
+        flex-direction: column;
+    }
+
+    button {
+        width: 100%;
+    }
+}
+
+/* Móviles */
+@media (max-width: 480px) {
+    .container {
+        width: 95%;
+    }
+
+    .characters-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .pagination {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .page-button {
+        width: 100%;
+    }
+}

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rick & Morty Characters</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Encabezado principal -->
+    <header>
+        <h1> Rick & Morty </h1>
+        <p>Explora los personajes de la serie</p>
+    </header>
+
+    <!-- Contenedor principal -->
+    <main class="container">
+        
+        <!-- Sección de búsqueda -->
+        <section class="search-section">
+            <form id="searchForm">
+                <input 
+                    type="text" 
+                    id="searchInput" 
+                    placeholder="Buscar personaje por nombre..."
+                    autocomplete="off"
+                >
+                <button type="submit" id="searchButton">
+                    Buscar
+                </button>
+                <button type="button" id="resetButton">
+                    Ver todos
+                </button>
+            </form>
+        </section>
+
+        <!-- Mensaje de carga -->
+        <div id="loadingMessage" class="loading-message">
+            <div class="loader"></div>
+            <p>Cargando personajes...</p>
+        </div>
+
+        <!-- Mensaje de error -->
+        <div id="errorMessage" class="error-message" style="display: none;">
+            <p>❌ Personaje no encontrado</p>
+            <p class="error-detail">Intenta con otro nombre</p>
+        </div>
+
+        <!-- Contenedor de tarjetas de personajes -->
+        <section id="charactersContainer" class="characters-grid">
+            <!-- Aquí se insertarán las tarjetas de personajes dinámicamente -->
+        </section>
+
+        <!-- Controles de paginación -->
+        <section id="paginationControls" class="pagination" style="display: none;">
+            <button id="prevButton" class="page-button">
+                ← Anterior
+            </button>
+            <span id="pageInfo" class="page-info">
+                Página 1
+            </span>
+            <button id="nextButton" class="page-button">
+                Siguiente →
+            </button>
+        </section>
+
+    </main>
+
+    <!-- Pie de página -->
+    <footer>
+        <p>Datos obtenidos de <a href="https://rickandmortyapi.com/" target="_blank">Rick and Morty API</a></p>
+        <p>Proyecto educativo - JavaScript Vanilla</p>
+    </footer>
+
+    <!-- Enlace al archivo JavaScript -->
+    <script src="scripts.js"></script>
+</body>
+</html>
